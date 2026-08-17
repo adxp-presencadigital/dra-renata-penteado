@@ -11,6 +11,16 @@
 <meta property="og:description" content="Cirurgia bucomaxilofacial, implantes, lentes e facetas, ortodontia e clareamento em BH.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦷</text></svg>">
+
+<!-- Google Ads (AW-18376985658) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18376985658"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // url_passthrough preserva o gclid no wa.me quando o cookie é bloqueado
+  gtag('config', 'AW-18376985658', {'allow_enhanced_conversions': true, 'url_passthrough': true});
+</script>
 <style>
   :root{
     --bg:#ffffff;
@@ -310,6 +320,26 @@
     Agendar avaliação no WhatsApp
   </a>
 </div>
+
+<script>
+/* Conversão: clique em qualquer link de WhatsApp.
+   Delegado no document, então pega os botões atuais e qualquer um que entre depois.
+   Não usa preventDefault: o gtag manda por sendBeacon e sobrevive à navegação,
+   e travar o link arriscaria quebrar o único CTA da página. */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
+    if (!a) return;
+    var origem = a.getAttribute('data-cta') || 'desconhecido';
+    // dataLayer: deixa o gatilho pronto pra quando migrar pro GTM
+    window.dataLayer.push({event: 'clique_whatsapp', cta_origem: origem});
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18376985658/3cSqCJW6oOMcELqY6rpE',
+      'cta_origem': origem
+    });
+  }, true);
+})();
+</script>
 
 <script type="application/ld+json">
 {
